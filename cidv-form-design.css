@@ -33,10 +33,21 @@
 
 /* ---------- Page rhythm ---------- */
 .section_header46 .padding-section-large-5 { padding-bottom: 2rem; }
+/* The form section was a full screen tall (100vh), leaving a large blank
+   gap above the footer on short steps. Size it to the form instead. */
+.f-form-section { min-height: 0 !important; padding-bottom: 48px; }
 .f-container.is--form { padding-top: 0.5rem; }
 
+/* Full width, on the same grid as the heading above: 5% side margins and
+   content capped at 1280px, centred (the site's header rule). */
+@media (min-width: 480px) {
+  .f-form-section .f-container.is--form { max-width: none; padding-left: 5%; padding-right: 5%; }
+}
 .form_component {
-  max-width: 100%;
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
   font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   color: var(--cidv-text);
 }
@@ -120,7 +131,9 @@
 #wf-form-ID-Verification .form_step > .form_field-wrapper,
 #wf-form-ID-Verification .form_step > div > .form_field-wrapper { margin: 0 0 28px; }
 #wf-form-ID-Verification .form_field-wrapper .form_field-wrapper { margin: 0; }
-#wf-form-ID-Verification .form_step > .form_field-wrapper:last-child { margin-bottom: 0; }
+#wf-form-ID-Verification .form_step > .form_field-wrapper:last-child,
+#wf-form-ID-Verification #cidv-bank-yes-fields,
+#wf-form-ID-Verification #cidv-bank-no-note { margin-bottom: 0; }
 /* A wrapper that holds only a group label sits tight on its fields. */
 #wf-form-ID-Verification .form_step > .form_field-wrapper:has(> .form_label:only-child) { margin-bottom: 10px; }
 /* Section breaks inside the "Your details" step. */
@@ -606,6 +619,69 @@
   font-size: 15px;
 }
 
+/* ---------- Wide screens: use the full width ----------
+   Fields are arranged in columns so a full-width sheet never has
+   stretched-out boxes. Tablets and phones keep the single column. */
+@media (min-width: 992px) {
+  #wf-form-ID-Verification { padding: 40px 48px 36px; }
+
+  /* Your details: name and contact side by side. */
+  #wf-form-ID-Verification .form_step:has(#First-Name) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  #wf-form-ID-Verification .form_step:has(#First-Name) > * { grid-column: 1 / -1; }
+  #wf-form-ID-Verification .form_step:has(#First-Name) > .form_field-wrapper:has(#First-Name),
+  #wf-form-ID-Verification .form_step:has(#First-Name) > .form_field-wrapper:has(#email) { grid-column: auto; }
+
+  /* Address in two rows: country | unit | street, then city | state | postcode. */
+  #wf-form-ID-Verification .profile_field-onboarding { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  #wf-form-ID-Verification .profile_field-onboarding > .flex-row-outer { display: contents; }
+  #wf-form-ID-Verification .profile_field-onboarding #cidv-country { grid-column: span 3; }
+  #wf-form-ID-Verification .profile_field-onboarding #Unit-House { grid-column: span 2; }
+  #wf-form-ID-Verification .profile_field-onboarding #Street { grid-column: span 7; }
+  #wf-form-ID-Verification .profile_field-onboarding:not(:has(#cidv-country)) #Street { grid-column: span 10; }
+  #wf-form-ID-Verification .profile_field-onboarding #City { grid-column: span 5; }
+  #wf-form-ID-Verification .profile_field-onboarding #Region,
+  #wf-form-ID-Verification .profile_field-onboarding #cidv-region-intl { grid-column: span 4; }
+  #wf-form-ID-Verification .profile_field-onboarding #Postcode { grid-column: span 3; }
+
+  /* Additional information: date of birth, arrival, departure and TFN on one line. */
+  #wf-form-ID-Verification .form_field-wrapper:has(#cidv-dob, #TFN):not(:has(.form_field-wrapper)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+    align-items: end;
+  }
+  #wf-form-ID-Verification .form_field-wrapper:has(#cidv-dob, #TFN):not(:has(.form_field-wrapper)) > .form_label-tittle { grid-column: 1 / -1; margin-bottom: 0; }
+  #wf-form-ID-Verification .form_field-wrapper:has(#cidv-dob, #TFN):not(:has(.form_field-wrapper)) > .horizontal { display: contents; }
+
+  /* Bank details: keep the disclaimer and notes at a readable line length. */
+  #wf-form-ID-Verification #cidv-bank-yes-fields .bold-text-7,
+  #wf-form-ID-Verification .f-steps-input-3-copy,
+  #wf-form-ID-Verification .f-steps-input-3 { max-width: 880px; }
+
+  /* Identification: documents on the left, selfie and its example on the right. */
+  #wf-form-ID-Verification .form_field-wrapper:has(#cidv-passport-field) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 40px;
+    align-items: start;
+  }
+  #wf-form-ID-Verification .form_field-wrapper:has(#cidv-passport-field) > .form_label-tittle { grid-column: 1 / -1; }
+  #wf-form-ID-Verification .form_field-wrapper:has(#cidv-passport-field) > .horizontal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin: 0;
+  }
+  #wf-form-ID-Verification .form_field-wrapper:has(#cidv-passport-field) > .horizontal > .dates:has(.image-form) { order: 2; }
+  #wf-form-ID-Verification .cidv-example-caption { max-width: 280px; }
+}
+@media (min-width: 1400px) {
+  #wf-form-ID-Verification .form_field-wrapper:has(#cidv-dob, #TFN):not(:has(.form_field-wrapper)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 /* ---------- Small screens ---------- */
 @media (max-width: 640px) {
   .form_component .progress-outer { display: flex; gap: 10px; padding: 14px 16px 0; }
@@ -618,6 +694,16 @@
   #wf-form-ID-Verification #cidv-visa-step .form_label.tittle,
   #wf-form-ID-Verification .form_label-tittle { font-size: 20px; }
   #wf-form-ID-Verification .horizontal:has(> input) { grid-template-columns: 1fr; }
+  /* Visa cards side-on, so both fit above the Next button. */
+  #wf-form-ID-Verification #cidv-vs-grid .f-radio-butn-field-1 {
+    min-height: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 18px;
+    text-align: left;
+  }
+  #wf-form-ID-Verification #cidv-vs-grid .f-radio-butn-field-1::before { font-size: 1.6rem; }
   #wf-form-ID-Verification .profile_field-onboarding > .flex-row-outer:has(#Unit-House) { grid-template-columns: 124px 1fr; }
   #wf-form-ID-Verification .profile_field-onboarding > .flex-row-outer:has(#City) { grid-template-columns: 1.35fr 1fr; }
   #wf-form-ID-Verification .profile_field-onboarding #City { grid-column: 1 / -1; }
