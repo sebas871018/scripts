@@ -98,17 +98,22 @@
 
   // ---------------------------------------------------------- 1. Step tracker
   function stepTracker() {
-    var bars = document.querySelectorAll('.form_component .progress-indicator');
-    if (!bars.length) return;
-    var total = bars.length;
+    // The multi-step library builds the four items by copying one, so the
+    // items are looked up afresh on every change, whatever the tag order.
+    var outer = document.querySelector('.form_component [data-form="progress"], .form_component .progress-outer');
+    if (!outer) return;
+    outer.setAttribute('role', 'list');
 
     function update() {
+      var bars = outer.querySelectorAll('.progress-indicator');
+      var total = bars.length;
       var last = -1;
       for (var i = 0; i < total; i++) if (bars[i].classList.contains('current')) last = i;
       for (var j = 0; j < total; j++) {
         var name = T.steps[j] || '';
         var label = T.stepOf.replace('{n}', j + 1).replace('{t}', total).replace('{s}', name);
         if (j < last) label += ' (' + T.done + ')';
+        if (bars[j].getAttribute('role') !== 'listitem') bars[j].setAttribute('role', 'listitem');
         if (bars[j].getAttribute('data-label') !== name) bars[j].setAttribute('data-label', name);
         if (bars[j].getAttribute('aria-label') !== label) bars[j].setAttribute('aria-label', label);
         if (j === last) {
@@ -119,12 +124,9 @@
       }
     }
 
-    var outer = bars[0].parentNode;
-    outer.setAttribute('role', 'list');
-    for (var k = 0; k < total; k++) bars[k].setAttribute('role', 'listitem');
     update();
-    // The multi-step library adds/removes "current" as people move.
-    new MutationObserver(update).observe(outer, { attributes: true, subtree: true, attributeFilter: ['class'] });
+    // "current" moves as people go back and forth; items may be added late.
+    new MutationObserver(update).observe(outer, { childList: true, attributes: true, subtree: true, attributeFilter: ['class'] });
   }
 
   // ---------------------------------------------------------- 2. "(required)"
