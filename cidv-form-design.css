@@ -1,0 +1,636 @@
+/* ===================================================================
+   Client ID Verification Form - design
+   taxbne.com.au  /forms/client-id-verification-form  (EN, ES, PT)
+   -------------------------------------------------------------------
+   Load in the page's Custom code (Inside <head>) so the form never
+   flashes unstyled. cidv-form-design.js adds the step names, labels
+   and accessibility fixes this stylesheet relies on.
+
+   Brand: navy #0a1f44 (structure), royal blue #2f42cf (focus, links),
+   yellow #fed741 (only in the step tracker). Space Grotesk throughout.
+   Borders meet WCAG 1.4.11 (3:1). Inputs are 16px so iOS never zooms.
+   ==================================================================== */
+
+:root {
+  --cidv-ink: #0a1f44;
+  --cidv-blue: #2f42cf;
+  --cidv-sun: #fed741;
+  --cidv-text: #1d2433;
+  --cidv-muted: #4e5668;
+  --cidv-placeholder: #6b7385;
+  --cidv-border: #8a93a5;
+  --cidv-hairline: #d3d8e2;
+  --cidv-paper: #f5f7fb;
+  --cidv-focus: rgba(47, 66, 207, 0.22);
+  --cidv-error: #b42318;
+  --cidv-error-bg: #fef3f2;
+  --cidv-ok: #067647;
+  --cidv-ok-bg: #ecfdf3;
+  --cidv-ok-line: #75c69b;
+  --cidv-radius: 6px;
+  --cidv-field-h: 52px;
+}
+
+/* ---------- Page rhythm ---------- */
+.section_header46 .padding-section-large-5 { padding-bottom: 2rem; }
+.f-container.is--form { padding-top: 0.5rem; }
+
+.form_component {
+  max-width: 760px;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  color: var(--cidv-text);
+}
+
+/* ---------- Step tracker (the one bold element) ---------- */
+.form_component .progress-outer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 12px;
+  height: auto;
+  margin: 0;
+  padding: 18px 28px 0;
+  background: var(--cidv-ink);
+  border-radius: 12px 12px 0 0;
+  counter-reset: cidv-step;
+}
+.form_component .progress-indicator {
+  counter-increment: cidv-step;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 0 0 16px;
+  background: transparent;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.form_component .progress-indicator::before {
+  content: counter(cidv-step);
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+.form_component .progress-indicator::after {
+  content: attr(data-label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The multi-step library marks every reached step "current": the last
+   one is the step on screen, the ones before it are done. */
+.form_component .progress-indicator.current { border-bottom-color: var(--cidv-sun); color: rgba(255, 255, 255, 0.85); }
+.form_component .progress-indicator.current::before {
+  content: "\2713";
+  background: #fff;
+  border-color: #fff;
+  color: var(--cidv-ink);
+}
+.form_component .progress-indicator.current:not(:has(+ .progress-indicator.current)) { color: #fff; font-weight: 600; }
+.form_component .progress-indicator.current:not(:has(+ .progress-indicator.current))::before {
+  content: counter(cidv-step);
+  background: var(--cidv-sun);
+  border-color: var(--cidv-sun);
+  color: var(--cidv-ink);
+}
+.form_component .progress-outer + .spacer-medium { display: none; }
+
+/* ---------- The sheet ---------- */
+#wf-form-ID-Verification {
+  margin: 0;
+  padding: 36px 40px 32px;
+  background: #fff;
+  border: 1px solid var(--cidv-hairline);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+#wf-form-ID-Verification .form_step { font-size: 16px; line-height: 1.5; }
+#wf-form-ID-Verification .form_step > .form_field-wrapper,
+#wf-form-ID-Verification .form_step > div > .form_field-wrapper { margin: 0 0 28px; }
+#wf-form-ID-Verification .form_field-wrapper .form_field-wrapper { margin: 0; }
+#wf-form-ID-Verification .form_step > .form_field-wrapper:last-child { margin-bottom: 0; }
+/* A wrapper that holds only a group label sits tight on its fields. */
+#wf-form-ID-Verification .form_step > .form_field-wrapper:has(> .form_label:only-child) { margin-bottom: 10px; }
+/* Section breaks inside the "Your details" step. */
+#wf-form-ID-Verification .form_step > .form_field-wrapper:not(:first-child):has(.form_label-tittle),
+#wf-form-ID-Verification .form_step > .form_field-wrapper:not(:first-child):has(.f-form-radio-wrapper-2) {
+  margin-top: 8px;
+  padding-top: 28px;
+  border-top: 1px solid var(--cidv-hairline);
+}
+
+/* ---------- Type ---------- */
+#wf-form-ID-Verification #cidv-visa-step .form_label.tittle,
+#wf-form-ID-Verification .form_label-tittle {
+  display: block;
+  margin: 0 0 18px;
+  color: var(--cidv-ink);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+}
+#wf-form-ID-Verification .form_label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--cidv-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+#wf-form-ID-Verification .cidv-req { font-weight: 400; color: var(--cidv-muted); }
+#wf-form-ID-Verification .f-txt-field-label-3 {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--cidv-muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* ---------- Fields ---------- */
+#wf-form-ID-Verification .form_input,
+#wf-form-ID-Verification .form_input-unit,
+#wf-form-ID-Verification .w-input,
+#wf-form-ID-Verification .w-select {
+  width: 100%;
+  height: var(--cidv-field-h);
+  margin: 0;
+  padding: 0 14px;
+  background-color: #fff;
+  border: 1px solid var(--cidv-border);
+  border-radius: var(--cidv-radius);
+  box-shadow: none;
+  color: var(--cidv-text);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#wf-form-ID-Verification .form_input::placeholder,
+#wf-form-ID-Verification .w-input::placeholder { color: var(--cidv-placeholder); opacity: 1; }
+#wf-form-ID-Verification .form_input:hover,
+#wf-form-ID-Verification .w-input:hover,
+#wf-form-ID-Verification .w-select:hover { border-color: var(--cidv-ink); }
+#wf-form-ID-Verification .form_input:focus,
+#wf-form-ID-Verification .form_input-unit:focus,
+#wf-form-ID-Verification .w-input:focus,
+#wf-form-ID-Verification .w-select:focus {
+  outline: none;
+  border-color: var(--cidv-blue);
+  box-shadow: 0 0 0 3px var(--cidv-focus);
+}
+#wf-form-ID-Verification .form_input:user-invalid,
+#wf-form-ID-Verification .w-input:user-invalid,
+#wf-form-ID-Verification .w-select:user-invalid,
+#wf-form-ID-Verification [aria-invalid="true"] {
+  border-color: var(--cidv-error);
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.14);
+}
+#wf-form-ID-Verification select.w-select,
+#wf-form-ID-Verification select.form_input {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230a1f44' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  text-overflow: ellipsis;
+}
+#wf-form-ID-Verification select:has(option[value=""]:checked) { color: var(--cidv-placeholder); }
+#wf-form-ID-Verification input[type="date"] { padding-right: 10px; }
+#wf-form-ID-Verification input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.7; }
+
+/* ---------- Grouped fields: name, contact, address ----------
+   One outlined unit split by hairlines (the gap shows the background).
+   Hidden controls take no cell, so the address can swap fields freely. */
+#wf-form-ID-Verification .horizontal:has(> input),
+#wf-form-ID-Verification .profile_field-onboarding {
+  display: grid;
+  gap: 1px;
+  background: var(--cidv-hairline);
+  border: 1px solid var(--cidv-border);
+  border-radius: var(--cidv-radius);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#wf-form-ID-Verification .horizontal:has(> input) { grid-template-columns: 1fr 1fr; }
+#wf-form-ID-Verification .profile_field-onboarding { grid-template-columns: minmax(0, 1fr); justify-items: stretch; align-items: stretch; }
+#wf-form-ID-Verification .profile_field-onboarding > .spacer-s { display: none; }
+#wf-form-ID-Verification .profile_field-onboarding > .flex-row-outer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; width: 100%; margin: 0; }
+#wf-form-ID-Verification .profile_field-onboarding > .flex-row-outer:has(#Unit-House) { grid-template-columns: minmax(120px, 0.32fr) 1fr; }
+#wf-form-ID-Verification .profile_field-onboarding > .flex-row-outer:has(#City) { grid-template-columns: 1.25fr 1fr 0.8fr; }
+#wf-form-ID-Verification .form_input-unit { max-width: none; min-height: 0; }
+#wf-form-ID-Verification .horizontal:has(> input) > input,
+#wf-form-ID-Verification .profile_field-onboarding .form_input,
+#wf-form-ID-Verification .profile_field-onboarding .form_input-unit,
+#wf-form-ID-Verification .profile_field-onboarding .w-input,
+#wf-form-ID-Verification .profile_field-onboarding .w-select {
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+}
+#wf-form-ID-Verification .horizontal:has(> input):hover,
+#wf-form-ID-Verification .profile_field-onboarding:hover { border-color: var(--cidv-ink); }
+#wf-form-ID-Verification .horizontal:has(> input):focus-within,
+#wf-form-ID-Verification .profile_field-onboarding:focus-within {
+  border-color: var(--cidv-blue);
+  box-shadow: 0 0 0 3px var(--cidv-focus);
+}
+#wf-form-ID-Verification .horizontal:has(> input) > input:focus,
+#wf-form-ID-Verification .profile_field-onboarding .form_input:focus,
+#wf-form-ID-Verification .profile_field-onboarding .form_input-unit:focus,
+#wf-form-ID-Verification .profile_field-onboarding .w-select:focus {
+  box-shadow: inset 0 0 0 2px var(--cidv-blue);
+  position: relative;
+  z-index: 1;
+}
+#wf-form-ID-Verification .horizontal:has(> input) > input:user-invalid,
+#wf-form-ID-Verification .profile_field-onboarding .form_input:user-invalid,
+#wf-form-ID-Verification .profile_field-onboarding .w-select:user-invalid,
+#wf-form-ID-Verification .horizontal:has(> input) > input[aria-invalid="true"],
+#wf-form-ID-Verification .profile_field-onboarding [aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--cidv-error);
+  position: relative;
+}
+
+/* ---------- Labelled field grids (dates, TFN, bank, uploads) ---------- */
+#wf-form-ID-Verification .horizontal:has(> .dates) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  align-items: start;
+}
+/* Rows of typed fields line up on the boxes even when a label wraps. */
+#wf-form-ID-Verification .horizontal:has(> .dates .form_input) { align-items: end; }
+#wf-form-ID-Verification #cidv-bank-yes-fields .horizontal + .form_field-wrapper { margin-top: 24px; }
+#wf-form-ID-Verification .form_field-wrapper .horizontal + .horizontal { margin-top: 20px; }
+#wf-form-ID-Verification #cidv-bank-yes-fields .horizontal:has(> .dates) { grid-template-columns: 1.4fr 1fr 1fr; }
+#wf-form-ID-Verification .dates { min-width: 0; margin: 0; }
+#wf-form-ID-Verification .dates .field-wrap { margin: 0; }
+
+/* ---------- Choice tiles: Australian bank account Yes / No ---------- */
+#wf-form-ID-Verification .f-form-radio-wrapper-2 { display: flex; flex-wrap: wrap; gap: 12px; }
+#wf-form-ID-Verification .f-form-radio-wrapper-2 .f-radio-butn-field-1 {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 132px;
+  height: var(--cidv-field-h);
+  margin: 0;
+  padding: 0 20px 0 16px;
+  background: #fff;
+  border: 1px solid var(--cidv-border);
+  border-radius: var(--cidv-radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+#wf-form-ID-Verification .f-form-radio-wrapper-2 .f-radio-butn-field-1:hover { border-color: var(--cidv-ink); }
+/* Webflow's clearfix pseudo-elements would take a flex slot (and a gap). */
+#wf-form-ID-Verification .f-form-radio-wrapper-2 .f-radio-butn-field-1::before,
+#wf-form-ID-Verification .f-form-radio-wrapper-2 .f-radio-butn-field-1::after,
+#wf-form-ID-Verification .f-checkbox-butn-field::before,
+#wf-form-ID-Verification .f-checkbox-butn-field::after { display: none; }
+#wf-form-ID-Verification .f-form-radio-wrapper-2 .w-radio-input {
+  position: static;
+  inset: auto;
+  float: none;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--cidv-border);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: none;
+}
+#wf-form-ID-Verification .f-form-radio-wrapper-2 .w-form-label {
+  margin: 0;
+  color: var(--cidv-text);
+  font-size: 16px;
+  font-weight: 500;
+}
+#wf-form-ID-Verification .f-form-radio-wrapper-2 .f-radio-butn-field-1:has(input:checked) {
+  background: var(--cidv-paper);
+  border-color: var(--cidv-ink);
+  box-shadow: inset 0 0 0 1px var(--cidv-ink);
+}
+#wf-form-ID-Verification .f-form-radio-wrapper-2 .f-radio-butn-field-1:has(input:checked) .w-radio-input {
+  border-color: var(--cidv-ink);
+  background: var(--cidv-ink);
+  box-shadow: inset 0 0 0 4px #fff;
+}
+#wf-form-ID-Verification .f-radio-butn-field-1:has(input:focus-visible) {
+  outline: 3px solid var(--cidv-blue);
+  outline-offset: 2px;
+}
+
+/* ---------- Residency status cards (step 1) ---------- */
+#wf-form-ID-Verification #cidv-vs-grid { gap: 14px; margin-top: 0; }
+#wf-form-ID-Verification #cidv-vs-grid .f-radio-butn-field-1 {
+  min-height: 148px;
+  border: 1px solid var(--cidv-border);
+  border-radius: 12px;
+}
+#wf-form-ID-Verification #cidv-vs-grid .f-radio-butn-field-1:hover { border-color: var(--cidv-ink); }
+#wf-form-ID-Verification #cidv-vs-grid .w-form-label { font-size: 17px; font-weight: 600; color: var(--cidv-ink); }
+#wf-form-ID-Verification #cidv-vs-grid .f-radio-butn-field-1:has(input:checked) { box-shadow: 0 10px 24px rgba(10, 31, 68, 0.16); }
+#wf-form-ID-Verification #cidv-vs-grid .f-radio-butn-field-1:has(input:checked) .w-form-label { color: #fff; }
+
+/* ---------- Bank disclaimer and notes ---------- */
+#wf-form-ID-Verification .bold-text-7 {
+  display: block;
+  margin: 4px 0 10px;
+  color: var(--cidv-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+#wf-form-ID-Verification .f-steps-input-3-copy {
+  max-height: 220px;
+  margin: 0 0 16px;
+  padding: 16px 18px;
+  overflow-y: auto;
+  background: var(--cidv-paper);
+  border: 1px solid var(--cidv-hairline);
+  border-radius: var(--cidv-radius);
+}
+#wf-form-ID-Verification .f-steps-input-3-copy:focus-visible { outline: 3px solid var(--cidv-blue); outline-offset: 2px; }
+#wf-form-ID-Verification .f-steps-input-3-copy .f-txt-field-label-3 { margin: 0; font-size: 14px; line-height: 1.65; cursor: default; }
+#wf-form-ID-Verification .f-steps-input-3,
+#wf-form-ID-Verification .form-explanation {
+  display: block;
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  background: #f2f4fd;
+  border-left: 3px solid var(--cidv-blue);
+  border-radius: 0 var(--cidv-radius) var(--cidv-radius) 0;
+  color: var(--cidv-text);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+#wf-form-ID-Verification .f-steps-input-3 .f-txt-field-label-3 { margin: 0; color: var(--cidv-text); cursor: default; }
+
+/* Checkbox */
+#wf-form-ID-Verification .f-form-checkbox-wrapper { display: block; margin: 0; padding: 0; }
+#wf-form-ID-Verification .f-checkbox-butn-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+#wf-form-ID-Verification .f-checkbox-butn {
+  position: static;
+  inset: auto;
+  float: none;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1.5px solid var(--cidv-border);
+  border-radius: 4px;
+  background: #fff;
+}
+#wf-form-ID-Verification .f-checkbox-butn-field:hover .f-checkbox-butn { border-color: var(--cidv-ink); }
+#wf-form-ID-Verification .f-checkbox-butn-field:has(input:checked) .f-checkbox-butn {
+  border-color: var(--cidv-ink);
+  background: var(--cidv-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11' viewBox='0 0 14 11'%3E%3Cpath d='M1.5 5.5l4 4 7-8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 11px no-repeat;
+}
+#wf-form-ID-Verification .f-checkbox-butn-field:has(input:focus-visible) .f-checkbox-butn { outline: 3px solid var(--cidv-blue); outline-offset: 2px; }
+#wf-form-ID-Verification .f-checkbox-butn-label { margin: 0; color: var(--cidv-text); font-size: 16px; font-weight: 500; }
+/* The site turns text after any ticked custom control white (made for the
+   old filled boxes); keep it readable on the new light tiles. */
+#wf-form-ID-Verification .f-checkbox-butn-field .w--redirected-checked ~ *,
+#wf-form-ID-Verification .f-form-radio-wrapper-2 .w--redirected-checked ~ * { color: var(--cidv-text) !important; }
+
+/* ---------- File uploads ----------
+   Webflow hides the upload states with .w-hidden: never set display on
+   them without :not(.w-hidden). */
+#wf-form-ID-Verification .w-file-upload { margin: 0; }
+#wf-form-ID-Verification .w-file-upload-default:not(.w-hidden) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 18px;
+  background: var(--cidv-paper);
+  border: 1.5px dashed var(--cidv-border);
+  border-radius: 8px;
+}
+#wf-form-ID-Verification .w-file-upload-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin: 0;
+  padding: 0 16px;
+  background: #fff;
+  border: 1.5px solid var(--cidv-ink);
+  border-radius: var(--cidv-radius);
+  color: var(--cidv-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+#wf-form-ID-Verification .w-file-upload-label:hover { background: var(--cidv-ink); color: #fff; }
+#wf-form-ID-Verification .w-file-upload-label:hover .w-icon-file-upload-icon { color: #fff; }
+#wf-form-ID-Verification .w-file-upload-label:focus-visible { outline: 3px solid var(--cidv-blue); outline-offset: 2px; }
+#wf-form-ID-Verification .w-icon-file-upload-icon { width: auto; margin: 0; color: var(--cidv-ink); font-size: 18px; }
+#wf-form-ID-Verification .w-file-upload-info { margin: 0; padding: 0; color: var(--cidv-muted); font-size: 14px; line-height: 1.4; }
+#wf-form-ID-Verification .w-file-upload-success:not(.w-hidden),
+#wf-form-ID-Verification .w-file-upload-uploading:not(.w-hidden),
+#wf-form-ID-Verification .w-file-upload-error:not(.w-hidden) { display: block; width: 100%; padding: 0; }
+#wf-form-ID-Verification .w-file-upload-uploading:not(.w-hidden) .w-file-upload-uploading-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 18px;
+  background: var(--cidv-paper);
+  border: 1.5px dashed var(--cidv-border);
+  border-radius: 8px;
+  color: var(--cidv-muted);
+  font-size: 15px;
+}
+#wf-form-ID-Verification .w-file-upload-success:not(.w-hidden) .w-file-upload-file {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  margin: 0;
+  padding: 0 8px 0 16px;
+  background: var(--cidv-ok-bg);
+  border: 1px solid var(--cidv-ok-line);
+  border-radius: 8px;
+}
+#wf-form-ID-Verification .w-file-upload-success:not(.w-hidden) .w-file-upload-file::before {
+  content: "";
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--cidv-ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1.5 5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 10px no-repeat;
+}
+#wf-form-ID-Verification .w-file-upload-file-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #054f31;
+  font-size: 15px;
+  font-weight: 500;
+}
+#wf-form-ID-Verification .w-file-remove-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border-radius: var(--cidv-radius);
+  color: #054f31;
+  cursor: pointer;
+}
+#wf-form-ID-Verification .w-file-remove-link:hover { background: rgba(6, 118, 71, 0.1); }
+#wf-form-ID-Verification .w-file-upload-error:not(.w-hidden) { margin-top: 8px; }
+#wf-form-ID-Verification .w-file-upload-error-msg { color: var(--cidv-error); font-size: 14px; font-weight: 500; }
+
+/* Selfie example */
+#wf-form-ID-Verification .horizontal:has(.image-form) { grid-template-columns: 200px minmax(0, 1fr); }
+#wf-form-ID-Verification .image-form {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border: 1px solid var(--cidv-hairline);
+  border-radius: 8px;
+}
+#wf-form-ID-Verification .cidv-example-caption { margin: 8px 0 0; color: var(--cidv-muted); font-size: 13px; line-height: 1.45; }
+
+/* ---------- Buttons and errors ---------- */
+#wf-form-ID-Verification .spacer-medium { height: 8px; }
+#wf-form-ID-Verification .button-group-2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--cidv-hairline);
+}
+#wf-form-ID-Verification .button-11 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  height: var(--cidv-field-h);
+  margin: 0;
+  padding: 0 28px;
+  background: var(--cidv-ink);
+  border: 1px solid var(--cidv-ink);
+  border-radius: var(--cidv-radius);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+#wf-form-ID-Verification .button-11:hover { background: var(--cidv-blue); border-color: var(--cidv-blue); }
+#wf-form-ID-Verification .button-11:focus-visible { outline: 3px solid var(--cidv-blue); outline-offset: 2px; }
+#wf-form-ID-Verification .button-11.is-secondary { min-width: 0; background: #fff; border-color: var(--cidv-border); color: var(--cidv-ink); }
+#wf-form-ID-Verification .button-11.is-secondary:hover { background: var(--cidv-paper); border-color: var(--cidv-ink); color: var(--cidv-ink); }
+#wf-form-ID-Verification [data-form="next-btn"],
+#wf-form-ID-Verification [data-form="submit-btn"] { margin-left: auto; }
+/* The multi-step library greys these out until a step is complete, which
+   never says what is missing. Keep them live: cidv-residency-logic.js and
+   cidv-form-design.js block the click and name the field instead. */
+#wf-form-ID-Verification [data-form="next-btn"],
+#wf-form-ID-Verification [data-form="submit-btn"] { opacity: 1 !important; pointer-events: auto !important; }
+#wf-form-ID-Verification #cidv-error {
+  flex: 1 0 100%;
+  order: -1;
+  margin: 0 0 4px !important;
+  padding: 12px 16px !important;
+  background: var(--cidv-error-bg) !important;
+  border-left: 3px solid var(--cidv-error);
+  border-radius: 0 var(--cidv-radius) var(--cidv-radius) 0 !important;
+  color: #7a1a12 !important;
+  font-size: 15px !important;
+  font-weight: 500;
+}
+
+/* ---------- After submit ---------- */
+.form_component .form_message-success {
+  padding: 40px 32px;
+  background: var(--cidv-ok-bg);
+  border: 1px solid var(--cidv-ok-line);
+  border-radius: 12px;
+  color: #054f31;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+.form_component .form_message-error {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--cidv-error-bg);
+  border-left: 3px solid var(--cidv-error);
+  border-radius: 0 var(--cidv-radius) var(--cidv-radius) 0;
+  color: #7a1a12;
+  font-size: 15px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .form_component .progress-outer { display: flex; gap: 10px; padding: 14px 16px 0; }
+  .form_component .progress-indicator { flex: 0 0 auto; }
+  .form_component .progress-indicator::after { display: none; }
+  .form_component .progress-indicator.current:not(:has(+ .progress-indicator.current)) { flex: 1 1 auto; }
+  .form_component .progress-indicator.current:not(:has(+ .progress-indicator.current))::after { display: block; }
+
+  #wf-form-ID-Verification { padding: 24px 18px 22px; }
+  #wf-form-ID-Verification #cidv-visa-step .form_label.tittle,
+  #wf-form-ID-Verification .form_label-tittle { font-size: 20px; }
+  #wf-form-ID-Verification .horizontal:has(> input) { grid-template-columns: 1fr; }
+  #wf-form-ID-Verification .profile_field-onboarding > .flex-row-outer:has(#Unit-House) { grid-template-columns: 124px 1fr; }
+  #wf-form-ID-Verification .profile_field-onboarding > .flex-row-outer:has(#City) { grid-template-columns: 1.35fr 1fr; }
+  #wf-form-ID-Verification .profile_field-onboarding #City { grid-column: 1 / -1; }
+  #wf-form-ID-Verification .horizontal:has(> .dates),
+  #wf-form-ID-Verification #cidv-bank-yes-fields .horizontal:has(> .dates) { grid-template-columns: 1fr; gap: 18px; }
+  #wf-form-ID-Verification .horizontal:has(.image-form) { grid-template-columns: 1fr; }
+  #wf-form-ID-Verification .image-form { max-width: 160px; }
+  #wf-form-ID-Verification .f-form-radio-wrapper-2 .f-radio-butn-field-1 { flex: 1 1 0; }
+  #wf-form-ID-Verification .button-11 { flex: 1 1 auto; min-width: 0; }
+  #wf-form-ID-Verification .button-11.is-secondary { flex: 0 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #wf-form-ID-Verification *,
+  .form_component .progress-indicator { transition: none !important; }
+}
