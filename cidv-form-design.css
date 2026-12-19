@@ -36,7 +36,7 @@
 .f-container.is--form { padding-top: 0.5rem; }
 
 .form_component {
-  max-width: 760px;
+  max-width: 100%;
   font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   color: var(--cidv-text);
 }
